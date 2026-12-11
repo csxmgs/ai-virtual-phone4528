@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = ".next"
 
+# 自部署模式：跳过作者官方账号/激活码系统，使用本地单机账号。
+# NEXT_PUBLIC_* 变量在构建时内联到前端代码，所以放在 build.environment 里。
+[build.environment]
+  NEXT_PUBLIC_SELF_HOSTED_MODE = "true"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
